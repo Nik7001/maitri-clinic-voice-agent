@@ -1,0 +1,2 @@
+pipecat-ai[websocket,sarvam,runner]
+python-dotenv
