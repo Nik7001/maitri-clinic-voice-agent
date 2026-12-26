@@ -133,7 +133,7 @@ async def bot(runner_args: RunnerArguments):
     @transport.event_handler("on_client_connected")
     async def on_connected(transport, client):
         context.add_message({"role": "system",
-                             "content": "Namaste bolkar batayein ki aap Aarya, AI assistant hain."})
+                             "content": "Namaskar bolkar batayein ki aap Aarya, Maitri Clinic ki AI assistant hain."})
         await worker.queue_frames([LLMRunFrame()])
 
     @transport.event_handler("on_client_disconnected")
