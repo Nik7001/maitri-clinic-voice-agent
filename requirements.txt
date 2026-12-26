@@ -1,2 +1,2 @@
-pipecat-ai[websocket,sarvam,runner]
+pipecat-ai[webrtc,websocket,sarvam,runner]
 python-dotenv
