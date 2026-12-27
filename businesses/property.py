@@ -4,7 +4,7 @@ from pipecat.services.llm_service import FunctionCallParams
 
 from db import now, save_lead
 
-AGENCY = "AD Properties & DBR Realty"
+AGENCY = "Shree Hari AI"
 TOOLS = ToolsSchema(standard_tools=[
     FunctionSchema("save_property_lead", "Property inquiry aur site visit save karna", {
         "name": {"type": "string"},
