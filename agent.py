@@ -23,12 +23,13 @@ from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.websocket.fastapi import FastAPIWebsocketParams
 from pipecat.workers.runner import WorkerRunner
 
-from businesses import clinic, property as prop
+from businesses import clinic, dental_en, property as prop
 
 load_dotenv(override=True)
 
 BUSINESS = os.getenv("BUSINESS", "clinic").strip().lower()
-biz = prop if BUSINESS == "property" else clinic
+biz = {"property": prop, "dental": dental_en}.get(BUSINESS, clinic)
+LANG = "en-IN" if BUSINESS == "dental" else "hi-IN"
 
 
 async def bot(runner_args: RunnerArguments):
@@ -40,10 +41,10 @@ async def bot(runner_args: RunnerArguments):
     })
     key = os.getenv("SARVAM_API_KEY")
     stt = SarvamRealtimeSTTService(api_key=key, settings=SarvamRealtimeSTTService.Settings(
-        model="saaras:v4", language="hi-IN", mode="transcribe", stream_type="fast"))
+        model="saaras:v4", language=LANG, mode="transcribe", stream_type="fast"))
     tts = SarvamTTSService(api_key=key, sample_rate=16000,
                            settings=SarvamTTSService.Settings(
-                               model="bulbul:v3", voice="priya", language="hi-IN"))
+                               model="bulbul:v3", voice="priya", language=LANG))
     llm = SarvamLLMService(api_key=key, settings=SarvamLLMService.Settings(
         model="sarvam-105b"))
     biz.register_tools(llm)
