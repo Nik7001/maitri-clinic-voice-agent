@@ -23,12 +23,12 @@ from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.websocket.fastapi import FastAPIWebsocketParams
 from pipecat.workers.runner import WorkerRunner
 
-from businesses import clinic, dental_en, property as prop
+from businesses import auto, clinic, dental_en, property as prop
 
 load_dotenv(override=True)
 
 BUSINESS = os.getenv("BUSINESS", "clinic").strip().lower()
-biz = {"property": prop, "dental": dental_en}.get(BUSINESS, clinic)
+biz = {"property": prop, "dental": dental_en, "auto": auto}.get(BUSINESS, clinic)
 LANG = "en-IN" if BUSINESS == "dental" else "hi-IN"
 
 
